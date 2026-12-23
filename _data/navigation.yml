@@ -1,19 +1,9 @@
-# main navigation links
 main:
-  - title: "关于我"
-    url: /#about
-
-  - title: "研究方向"
-    url: /#research-focus
-
-  - title: "新闻动态"
-    url: /#news
-
-  - title: "研究项目"
-    url: /#projects
-
-  - title: "专业技能"
-    url: /#skills
-
-  - title: "简历"
-    url: /#resume
+  - title: 首页
+    url: /
+  - title: 论文发表
+    url: /publications/
+  - title: 研究项目
+    url: /projects/
+  - title: 个人履历
+    url: /cv/

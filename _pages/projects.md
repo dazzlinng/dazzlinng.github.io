@@ -1,25 +1,36 @@
 ---
 permalink: /projects/
-title: "项目经历"
-author_profile: true
+title: 研究项目
+layout: academic
+description: 段宇昊的研究与建模项目，涵盖药典知识抽取、检索增强问答、火星栖息地系统建模与数学建模竞赛。
 ---
+<header class="page-intro">
+  <p class="eyebrow" lang="en">Research &amp; Modeling</p>
+  <h1>研究项目</h1>
+  <p>领域文档解析与问答，以及用数值模型分析复杂系统的实践。</p>
+</header>
 
-## 项目经历
-
-### 药检项目研发
-**2025年10月 - 至今**
-- 参与药物检验相关项目的研发工作
-
-### <a href="https://www.ox.ac.uk/" target="_blank" class="highlight-link">牛津大学</a>STEM跨学科项目：火星栖息地智能生存系统设计
-**2025年8月**
-- 参加<a href="https://www.ox.ac.uk/" target="_blank" class="highlight-link">牛津大学</a>STEM跨学科项目
-- 设计火星栖息地智能生存系统
-
-### 全国大学生数学建模竞赛
-**2024年**
-- 获广东省二等奖
-- 运用数学建模方法解决实际问题
-
-## 更多项目
-
-持续更新中...
+<div class="project-list">
+  {% for project in site.data.academic.projects %}
+  <article class="project-entry" id="{{ project.id }}" aria-labelledby="{{ project.id }}-title">
+    <div class="project-entry-meta">
+      <p class="row-meta">{{ project.date }}</p>
+      <p>{{ project.category }}</p>
+    </div>
+    <div>
+      <h2 id="{{ project.id }}-title">{{ project.title }}</h2>
+      <p class="project-partner">{% if project.partner_url %}<a href="{{ project.partner_url }}">{{ project.partner }}</a>{% else %}{{ project.partner }}{% endif %}</p>
+      <ul class="findings">
+        {% for detail in project.details %}
+        <li>{{ detail }}</li>
+        {% endfor %}
+      </ul>
+      <ul class="method-list" aria-label="方法与工具">
+        {% for method in project.methods %}
+        <li>{{ method }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </article>
+  {% endfor %}
+</div>

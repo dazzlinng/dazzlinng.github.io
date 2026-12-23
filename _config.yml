@@ -12,10 +12,10 @@ site_theme               : "default" # The available themes options are "default
 title                    : "段宇昊的个人主页"
 title_separator          : "-"
 name                     : &name "段宇昊"
-description              : &description "段宇昊的个人学术主页 - 华南师范大学计算机科学与技术专业本科生，研究方向为机器学习、自然语言处理和智能问答"   # Update this with a general description of your site, this is the default if not overridden by a page
+description              : &description "段宇昊（Yuhao Duan）的学术主页，关注大模型可靠性评测、检索增强生成与领域问答。"
 url                      : https://dazzlinng.github.io
 baseurl                  : ""  # 留空，因为使用用户级 GitHub Pages（username.github.io）
-repository               : "dazzlinng/dazzling.github.io"
+repository               : "dazzlinng/dazzlinng.github.io"
 
 # Site Author - The following control what appear as part of the author content on the side bar.
 #               If a field is blank the icon and link will not appear, otherwise it will be shown.
@@ -25,7 +25,7 @@ author:
   avatar           : "profile.png"
   name             : "段宇昊"
   pronouns         : "he/him"
-  bio              : "华南师范大学 · 计算机科学与技术<br>本科生 (2023–2027)<br><br>🔬 研究方向：大语言模型、AI Agent、RAG系统<br>💡 兴趣爱好：阅读AI前沿论文，参与开源项目，探索LLM智能体技术"
+  bio              : "华南师范大学计算机科学与技术本科生，关注大模型可靠性评测、检索增强生成与领域问答。"
   location         : "广州，中国"
   employer         : "华南师范大学"
   uri              :
@@ -171,6 +171,7 @@ exclude:
   - .github
   - .jekyll-assets-cache
   - .sass-cache
+  - index.md.backup
   - assets/js/_main.js
   - assets/js/plugins
   - assets/js/vendor

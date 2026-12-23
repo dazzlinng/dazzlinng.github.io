@@ -1,0 +1,63 @@
+group:
+  lab: 文本分析与挖掘实验室
+  lab_url: https://tony-hao.github.io/TAMLab/index.html
+  advisor: 郝天永教授
+  advisor_url: https://tempdb.scholat.com/haoty
+
+publication:
+  title: "AuditLegalQA: A Benchmark for Legal Grounding in Public-Sector Audit Question Answering"
+  authors:
+    - Yuhao Duan
+    - Aikedai Aikebaier
+    - Weihao Xu
+    - Ruting Chen
+    - Yiming Xu
+    - Tianyong Hao
+  url: https://link.springer.com/chapter/10.1007/978-981-92-6916-7_22
+  doi: 10.1007/978-981-92-6916-7_22
+  venue: BESC 2026
+  series: Springer LNCS 17177
+  date: "2026-10-15"
+  pages: "266–280"
+  summary: 面向公共部门审计问答，构建基于公开案例和法规条文的诊断性评测集，分别检验回答正确性和引用法条的适用性。
+  scope:
+    - value: "296"
+      label: 公开案例
+    - value: "2,447"
+      label: 条文级记录
+    - value: "55"
+      label: 人工审核后的评测题
+
+projects:
+  - id: pharmacopoeia
+    title: 药典知识抽取与检索增强问答
+    category: 自然语言处理
+    date: 2025.10 起
+    partner: 广东省药品检验所合作项目
+    partner_url: https://gdidc.gd.gov.cn/
+    summary: 将《中国药典》正文与通则整理成结构化知识库，用向量检索与关键词检索为问答提供条文依据。
+    details:
+      - 用规则解析与 Qwen 结构化抽取检验步骤、仪器和试剂，关联检验通则。药典一部与二部合并数据共含 5,262 条记录。
+      - 使用 BGE、FAISS 和 BM25 构建混合检索。在包含 93 种药品的同一类检验方法中，分组提取关键指标并汇总步骤差异。
+      - 将样品用量的字段抽取与 Python 计算分开，按剂型和规格做单位校验。
+    methods: [Qwen, BGE, FAISS, BM25]
+  - id: mars-habitat
+    title: 火星栖息地与生命支持建模
+    category: 系统建模
+    date: "2025.08"
+    partner: Oxford Prospects Programmes
+    summary: 带领五人团队设计地下熔岩管栖息地与地表光伏供能方案，估算封闭环境的资源需求。
+    details:
+      - 以微分方程描述氧气、能源和废物收支，估算五人驻留期间的生命支持需求。
+      - 以英文汇报模型与设计方案。STEM 暑期课程总评为 A−（Excellent）。
+    methods: [微分方程, 资源平衡]
+  - id: bench-dragon
+    title: 板凳龙运动仿真与碰撞检测
+    category: 数值仿真
+    date: "2024.09"
+    partner: 全国大学生数学建模竞赛 · 广东省二等奖
+    summary: 用阿基米德螺线描述盘入路径，在 MATLAB 中求解各节段的运动轨迹。
+    details:
+      - 通过极坐标换算和数值求解，模拟从龙头到龙尾各节板凳的位置变化。
+      - 设计几何碰撞判据，求解首次碰撞时刻，据此判断路径是否可行。
+    methods: [MATLAB, 运动学, 几何碰撞检测]

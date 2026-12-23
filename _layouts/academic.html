@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% assign page_description = page.description | default: site.description %}
+  {% if page.url == "/" %}
+  {% assign page_title = "段宇昊 · Yuhao Duan" %}
+  {% else %}
+  {% assign page_title = page.title | append: " · 段宇昊" %}
+  {% endif %}
+  <title>{{ page_title | escape }}</title>
+  <meta name="description" content="{{ page_description | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <meta property="og:title" content="{{ page_title | escape }}">
+  <meta property="og:description" content="{{ page_description | escape }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:image" content="{{ '/images/profile.png' | absolute_url }}">
+  <meta name="theme-color" content="#f8f7f3">
+  <link rel="icon" href="{{ '/images/favicon.ico' | relative_url }}" sizes="any">
+  <link rel="stylesheet" href="{{ '/assets/css/academic.css' | relative_url }}">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳转到正文</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="site-brand" href="{{ '/' | relative_url }}" aria-label="段宇昊个人主页">
+        <span class="brand-mark" aria-hidden="true">段</span>
+        <span><strong>段宇昊</strong><small lang="en">Yuhao Duan</small></span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        {% for item in site.data.navigation.main %}
+          <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="wrap" tabindex="-1">
+    {{ content }}
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div><strong>段宇昊</strong><span lang="en">Yuhao Duan</span></div>
+      <div class="footer-links">
+        <a href="mailto:{{ site.author.email }}">邮箱</a>
+        <a href="https://github.com/{{ site.author.github }}">GitHub</a>
+        <a href="https://www.linkedin.com/in/{{ site.author.linkedin }}/">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
