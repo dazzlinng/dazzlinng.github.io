@@ -12,7 +12,7 @@ site_theme               : "default" # The available themes options are "default
 title                    : "段宇昊的个人主页"
 title_separator          : "-"
 name                     : &name "段宇昊"
-description              : &description "段宇昊（Yuhao Duan）的学术主页，关注大模型可靠性评测、检索增强生成与领域问答。"
+description              : &description "段宇昊（Yuhao Duan）的学术主页，研究方向包括检索增强生成、大语言模型评测与信息抽取。"
 url                      : https://dazzlinng.github.io
 baseurl                  : ""  # 留空，因为使用用户级 GitHub Pages（username.github.io）
 repository               : "dazzlinng/dazzlinng.github.io"
@@ -25,7 +25,7 @@ author:
   avatar           : "profile.png"
   name             : "段宇昊"
   pronouns         : "he/him"
-  bio              : "华南师范大学计算机科学与技术本科生，关注大模型可靠性评测、检索增强生成与领域问答。"
+  bio              : "华南师范大学计算机科学与技术本科生，关注检索增强生成、大语言模型评测与信息抽取。"
   location         : "广州，中国"
   employer         : "华南师范大学"
   uri              :

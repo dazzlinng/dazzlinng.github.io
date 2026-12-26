@@ -2,8 +2,8 @@
   <div class="hero-copy">
     <p class="eyebrow">{% if english %}South China Normal University{% else %}华南师范大学 · 计算机学院{% endif %}</p>
     <h1>{% if english %}Yuhao Duan{% else %}段宇昊 <span lang="en">Yuhao Duan</span>{% endif %}</h1>
-    <p class="lead">{% if english %}Retrieval-augmented generation and language model evaluation{% else %}检索增强生成与大语言模型可靠性评测{% endif %}</p>
-    <p id="research-focus">{% if english %}I'm a computer science undergraduate at South China Normal University, where I work with <a href="{{ academic.group.advisor_url }}">Prof. Tianyong Hao</a> in the <a href="{{ academic.group.lab_url }}">Text Analysis and Mining Lab</a>. I study when retrieved evidence supports a model's answer, with a focus on audit question answering and technical standards.{% else %}我在<a href="{{ academic.group.lab_url }}">文本分析与挖掘实验室</a>师从<a href="{{ academic.group.advisor_url }}">郝天永教授</a>，预计 2027 年毕业。我研究检索到的证据能否支持模型给出的答案，主要场景是公共审计问答与专业标准检索。{% endif %}</p>
+    <p class="lead">{% if english %}Large language models and reliable generation{% else %}大语言模型与可信生成{% endif %}</p>
+    <p id="research-focus">{% if english %}I'm a computer science undergraduate at South China Normal University and work with <a href="{{ academic.group.advisor_url }}">Prof. Tianyong Hao</a> in the <a href="{{ academic.group.lab_url }}">Text Analysis and Mining Lab</a>. My research interests are <strong>retrieval-augmented generation (RAG), LLM evaluation, and information extraction</strong>. I design evaluations that separate answer accuracy from evidential support, and build pipelines that turn unstructured text into searchable records with automatically validated fields.{% else %}我是华南师范大学计算机科学与技术专业本科生，在<a href="{{ academic.group.lab_url }}">文本分析与挖掘实验室</a>师从<a href="{{ academic.group.advisor_url }}">郝天永教授</a>。我关注<strong>检索增强生成（RAG）、大模型评测与信息抽取</strong>。我设计评测来区分答案正确性与证据支撑，也构建从非结构化文档到可检索、可校验字段的处理流程。{% endif %}</p>
     <div class="links" id="resume">
       <a class="button" href="{{ '/assets/cv-en.pdf' | relative_url }}" lang="en">English CV</a>
       <a class="button" href="{{ '/assets/cv.pdf' | relative_url }}" lang="zh-CN">中文简历</a>
@@ -24,7 +24,7 @@
     <div>
       <p class="eyebrow">{{ paper.venue }} · {% if english %}First author{% else %}第一作者{% endif %}</p>
       <h3 lang="en"><a href="{{ paper_path | relative_url }}">{{ paper.title }}</a></h3>
-      <p>{% if english %}We built an audit question-answering benchmark and examined whether citations apply to the cases they are used to answer. I manually reviewed 80 candidate questions and retained 55 for evaluation.{% else %}我们构建了公共审计问答评测集，检验模型引用的法条能否适用于具体案例。我逐条审核了 80 道候选题，保留其中 55 道用于评测。{% endif %}</p>
+      <p>{% if english %}I helped build a benchmark for evidence-grounded question answering and manually screened 80 candidate questions. We then compared three prompting and retrieval setups on 55 questions. In a separate experiment, all 32 answers that gave citations referred to existing sources, and 15 passed the stricter applicability check.{% else %}我参与构建问答评测基准，检验模型能否依据检索到的材料作答。我人工审核 80 道候选题，并用保留的 55 道题对比三种提示与检索方案。在补充实验中，32 条带引用的回答均引用了真实来源，其中只有 15 条通过适用性核查。{% endif %}</p>
       <div class="links">
         <a class="button primary" href="{{ paper_path | relative_url }}">{% if english %}Read paper overview{% else %}查看论文详情{% endif %} <span aria-hidden="true">→</span></a>
         <a href="{{ paper.code }}">{% if english %}Code and data{% else %}代码与数据{% endif %}</a>
@@ -77,5 +77,5 @@
 
 <section id="honors">
   <h2>{% if english %}Honors and Languages{% else %}荣誉与语言{% endif %}</h2>
-  <p>{% if english %}SCNU undergraduate scholarship (sports), Outstanding Class Monitor, and university swimming relay champion. IELTS 7.5 and CET-6 535.{% else %}华南师范大学本科生优秀学生奖学金（体育类单项）、校优秀班长、校游泳比赛接力冠军。雅思 7.5，大学英语六级 535 分。{% endif %}</p>
+  <p>{% if english %}SCNU Outstanding Undergraduate Student Scholarship, Outstanding Class Monitor award, and university swimming relay champion. IELTS 7.5 and CET-6 535.{% else %}华南师范大学本科生优秀学生奖学金、校优秀班长、校游泳比赛接力冠军。雅思 7.5，大学英语六级 535 分。{% endif %}</p>
 </section>

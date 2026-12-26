@@ -1,24 +1,24 @@
 projects:
   pharmacopoeia:
-    title: Knowledge Extraction and Retrieval for the Chinese Pharmacopoeia
+    title: Hybrid Retrieval and Structured Extraction from Long Documents
     date: Since Oct 2025
-    context: Collaboration with the Guangdong Institute for Drug Control
-    text: I used rule-based parsing and Qwen to extract testing procedures, equipment and reagents, and linked drug monographs to the relevant general chapters. The combined knowledge base contains 5,262 records and supports hybrid keyword and vector search. I implemented unit validation and conversion in Python to catch errors such as treating a concentration as a sample quantity.
+    context: LLM application · Collaboration with the Guangdong Institute for Drug Control
+    text: I used rules and Qwen to parse long documents into structured records with cross-chapter references. The combined corpus contains 5,262 records and is searchable through BGE embeddings, FAISS, and BM25. I moved unit checks and conversions into Python to catch extraction errors such as a concentration being interpreted as a sample quantity.
   traffic:
-    title: Highway Traffic Counting
+    title: Video Object Tracking and Event Counting
     date: Jul 2026
     context: AI course project · China Mobile Summer Training Program
-    text: I combined YOLO object detection with ByteTrack tracking and counted vehicles by class and direction as their tracks crossed a virtual line. Annotated video made it possible to inspect individual crossing events.
+    text: I used YOLO11n to detect objects and ByteTrack to associate them across frames. The system turns line crossings into events, aggregates them by class, lane, and direction, and exports JSON counts and annotated video for inspection.
   mars-habitat:
     title: Life-Support Modeling for a Mars Habitat
     date: Aug 2025
     context: STEM summer program · Oxford Prospects Programmes
-    text: I led a five-person team in designing a lava-tube habitat powered by surface photovoltaics. I used differential equations to estimate oxygen consumption, energy demand and waste accumulation, and presented the design in English. Final grade A− (Excellent).
+    text: I led a five-person team in designing a lava-tube habitat powered by surface photovoltaics. I modeled oxygen, energy, and waste balances with differential equations to estimate resource needs for five occupants. I presented the design in English and earned a final grade of A− (Excellent).
   bench-dragon:
     title: Motion Simulation and Collision Detection for a Bench Dragon
     date: Sep 2024
     context: Second Prize, Guangdong Division · National Undergraduate Mathematical Contest in Modeling
-    text: I simulated the motion of linked benches along an Archimedean spiral in MATLAB, then used a geometric collision criterion to estimate how far the formation could travel before the first collision.
+    text: I modeled the linked benches as a chain with fixed spacing and solved their trajectories along an Archimedean spiral in MATLAB. I used a geometric collision test to locate the first collision and estimate the feasible inward path.
 experience:
   - title: HSBC
     role: Technology Intern · Financial Engineering and Trading Risk

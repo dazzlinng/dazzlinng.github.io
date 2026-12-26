@@ -32,27 +32,27 @@ publication:
 
 projects:
   - id: pharmacopoeia
-    title: 《中国药典》知识抽取与检索增强问答
+    title: 面向长文档的混合检索与结构化抽取
     date: "2025.10 起"
-    context: 广东省药品检验所合作项目
+    context: 大语言模型应用 · 广东省药品检验所合作项目
     code: https://github.com/dazzlinng/drug-inspection-project
-    text: 用规则和 Qwen 抽取检验步骤、仪器与试剂，将品种条目关联到对应通则。合并后的知识库包含 5,262 条记录，支持向量和关键词混合检索。针对模型把浓度误作取样量的问题，我将单位校验和用量换算交给 Python 处理。
+    text: 我用规则与 Qwen 将长文档解析为结构化条目，关联跨章节引用，合并得到 5,262 条可检索记录。系统结合 BGE 向量、FAISS 与 BM25 检索原文。我把取样量换算从模型抽取中拆出，由 Python 核对单位和规格，拦截把浓度误作取样量的结果。
   - id: traffic
-    title: 高速公路车流计数
+    title: 视频目标跟踪与事件计数
     date: "2026.07"
     context: 中国移动暑期实训营 · 人工智能课程项目
     code: https://github.com/dazzlinng/AI-vehicle-counter-for-mobile-ai-course
-    text: 结合 YOLO 目标检测与 ByteTrack 多目标跟踪，根据轨迹穿越计数线的方向统计车流，输出分类计数和带标注的视频，便于逐帧复核。
+    text: 我用 YOLO11n 检测目标，再用 ByteTrack 在连续帧之间关联目标。只有轨迹穿过虚拟线时才记录计数事件，再按类别、车道与方向聚合，输出 JSON 统计和标注视频。
   - id: mars-habitat
     title: 火星栖息地的生命支持模型
     date: "2025.08"
     context: Oxford Prospects Programmes · STEM 暑期课程
-    text: 带领五人小组设计地下熔岩管栖息地与地表光伏供能方案。我用微分方程估算氧气消耗、能源供需和废物积累，并用英语汇报设计。课程总评 A−（Excellent）。
+    text: 带领五人小组提出地下栖息地与地表光伏供能方案。我建立微分方程模型，估算五人驻留的供氧、供能和废物处理需求，并用英语汇报。课程总评 A−（Excellent）。
   - id: bench-dragon
     title: “板凳龙”运动仿真与碰撞检测
     date: "2024.09"
     context: 全国大学生数学建模竞赛 · 广东省二等奖
-    text: 在 MATLAB 中沿阿基米德螺线求解各节板凳的位置，设计基于间距约束的几何碰撞判据，以首次碰撞时刻确定队伍能够盘入多远。
+    text: 将连续相连的板凳建模为受间距约束的节段，在 MATLAB 中数值求解各节沿阿基米德螺线的轨迹。再用几何碰撞判据定位首次碰撞，求出可行的盘入范围。
 
 experience:
   - title: 汇丰环球
