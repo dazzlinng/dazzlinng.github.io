@@ -1,5 +1,5 @@
 ---
 permalink: /news/
-title: 新闻动态
-redirect_to: /#news
+title: 近期成果
+redirect_to: /#publications
 ---

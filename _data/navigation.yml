@@ -1,9 +1,11 @@
 main:
-  - title: 首页
-    url: /
-  - title: 论文发表
-    url: /publications/
-  - title: 研究项目
-    url: /projects/
-  - title: 个人履历
-    url: /cv/
+  - title: 简介
+    url: /#about
+  - title: 论文
+    url: /#publications
+  - title: 项目
+    url: /#projects
+  - title: 实习
+    url: /#experience
+  - title: 荣誉
+    url: /#honors

@@ -3,50 +3,46 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  {% assign page_description = page.description | default: site.description %}
-  {% if page.url == "/" %}
-  {% assign page_title = "段宇昊 · Yuhao Duan" %}
-  {% else %}
-  {% assign page_title = page.title | append: " · 段宇昊" %}
-  {% endif %}
-  <title>{{ page_title | escape }}</title>
-  <meta name="description" content="{{ page_description | escape }}">
-  <link rel="canonical" href="{{ page.url | absolute_url }}">
-  <meta property="og:title" content="{{ page_title | escape }}">
-  <meta property="og:description" content="{{ page_description | escape }}">
-  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <title>段宇昊 · Yuhao Duan</title>
+  <meta name="description" content="{{ site.description | escape }}">
+  <link rel="canonical" href="{{ '/' | absolute_url }}">
+  <meta property="og:title" content="段宇昊 · Yuhao Duan">
+  <meta property="og:description" content="{{ site.description | escape }}">
+  <meta property="og:url" content="{{ '/' | absolute_url }}">
   <meta property="og:image" content="{{ '/images/profile.png' | absolute_url }}">
-  <meta name="theme-color" content="#f8f7f3">
-  <link rel="icon" href="{{ '/images/favicon.ico' | relative_url }}" sizes="any">
-  <link rel="stylesheet" href="{{ '/assets/css/academic.css' | relative_url }}">
+  <link rel="icon" href="{{ '/images/favicon.ico' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/academic.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
-<body>
-  <a class="skip-link" href="#main-content">跳转到正文</a>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="site-brand" href="{{ '/' | relative_url }}" aria-label="段宇昊个人主页">
-        <span class="brand-mark" aria-hidden="true">段</span>
-        <span><strong>段宇昊</strong><small lang="en">Yuhao Duan</small></span>
-      </a>
-      <nav class="site-nav" aria-label="主导航">
+<body id="top">
+  <a class="skip" href="#about">跳转到正文</a>
+  <header class="mast">
+    <div class="wrap">
+      <a class="home" href="#top" lang="en">Yuhao Duan</a>
+      <nav aria-label="站内导航">
         {% for item in site.data.navigation.main %}
-          <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
+          <a href="{{ item.url | remove_first: '/' }}">{{ item.title }}</a>
         {% endfor %}
       </nav>
     </div>
   </header>
-  <main id="main-content" class="wrap" tabindex="-1">
-    {{ content }}
-  </main>
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <div><strong>段宇昊</strong><span lang="en">Yuhao Duan</span></div>
-      <div class="footer-links">
-        <a href="mailto:{{ site.author.email }}">邮箱</a>
-        <a href="https://github.com/{{ site.author.github }}">GitHub</a>
-        <a href="https://www.linkedin.com/in/{{ site.author.linkedin }}/">LinkedIn</a>
+  <main class="wrap">
+    <aside class="profile" id="resume" aria-labelledby="name">
+      <img src="{{ '/images/profile.png' | relative_url }}" width="1280" height="1817" alt="段宇昊">
+      <div class="identity">
+        <h1 id="name">段宇昊 <span lang="en">Yuhao Duan</span></h1>
+        <p>华南师范大学计算机学院<br>计算机科学与技术 · 2027 届</p>
+        <p class="location"><i class="icon pin" aria-hidden="true"></i>中国，广州</p>
       </div>
+      <ul class="contact">
+        <li><a href="mailto:{{ site.author.email }}"><i class="icon mail" aria-hidden="true"></i>{{ site.author.email }}</a></li>
+        <li><a href="https://github.com/{{ site.author.github }}"><i class="icon github" aria-hidden="true"></i>GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/{{ site.author.linkedin }}/"><i class="icon linkedin" aria-hidden="true"></i>LinkedIn</a></li>
+        <li class="downloads"><i class="icon pdf" aria-hidden="true"></i><a href="{{ '/assets/cv.pdf' | relative_url }}">中文简历</a><span>/</span><a href="{{ '/assets/cv-en.pdf' | relative_url }}" lang="en">English CV</a></li>
+      </ul>
+    </aside>
+    <div class="content">
+      {{ content }}
     </div>
-  </footer>
+  </main>
 </body>
 </html>

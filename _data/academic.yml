@@ -14,50 +14,52 @@ publication:
     - Yiming Xu
     - Tianyong Hao
   url: https://link.springer.com/chapter/10.1007/978-981-92-6916-7_22
+  code: https://github.com/dazzlinng/auditlegalqa-review-artifact
   doi: 10.1007/978-981-92-6916-7_22
   venue: BESC 2026
   series: Springer LNCS 17177
-  date: "2026-10-15"
   pages: "266–280"
-  summary: 面向公共部门审计问答，构建基于公开案例和法规条文的诊断性评测集，分别检验回答正确性和引用法条的适用性。
-  scope:
-    - value: "296"
-      label: 公开案例
-    - value: "2,447"
-      label: 条文级记录
-    - value: "55"
-      label: 人工审核后的评测题
+  results:
+    - method: 直接提示
+      accuracy: "69.1"
+      hallucination: "0.0"
+    - method: 思维链（CoT）
+      accuracy: "74.5"
+      hallucination: "81.8"
+    - method: BM25 检索增强（RAG）
+      accuracy: "74.5"
+      hallucination: "16.4"
 
 projects:
   - id: pharmacopoeia
-    title: 药典知识抽取与检索增强问答
-    category: 自然语言处理
-    date: 2025.10 起
-    partner: 广东省药品检验所合作项目
-    partner_url: https://gdidc.gd.gov.cn/
-    summary: 将《中国药典》正文与通则整理成结构化知识库，用向量检索与关键词检索为问答提供条文依据。
-    details:
-      - 用规则解析与 Qwen 结构化抽取检验步骤、仪器和试剂，关联检验通则。药典一部与二部合并数据共含 5,262 条记录。
-      - 使用 BGE、FAISS 和 BM25 构建混合检索。在包含 93 种药品的同一类检验方法中，分组提取关键指标并汇总步骤差异。
-      - 将样品用量的字段抽取与 Python 计算分开，按剂型和规格做单位校验。
-    methods: [Qwen, BGE, FAISS, BM25]
+    title: 《中国药典》知识抽取与检索增强问答
+    date: "2025.10 起"
+    context: 广东省药品检验所合作项目
+    code: https://github.com/dazzlinng/drug-inspection-project
+    text: 用规则和 Qwen 抽取检验步骤、仪器与试剂，将品种条目关联到对应通则。合并后的知识库包含 5,262 条记录，支持向量和关键词混合检索。针对模型把浓度误作取样量的问题，我将单位校验和用量换算交给 Python 处理。
+  - id: traffic
+    title: 高速公路车流计数
+    date: "2026.07"
+    context: 中国移动暑期实训营 · 人工智能课程项目
+    code: https://github.com/dazzlinng/AI-vehicle-counter-for-mobile-ai-course
+    text: 结合 YOLO 目标检测与 ByteTrack 多目标跟踪，根据轨迹穿越计数线的方向统计车流，输出分类计数和带标注的视频，便于逐帧复核。
   - id: mars-habitat
-    title: 火星栖息地与生命支持建模
-    category: 系统建模
+    title: 火星栖息地的生命支持模型
     date: "2025.08"
-    partner: Oxford Prospects Programmes
-    summary: 带领五人团队设计地下熔岩管栖息地与地表光伏供能方案，估算封闭环境的资源需求。
-    details:
-      - 以微分方程描述氧气、能源和废物收支，估算五人驻留期间的生命支持需求。
-      - 以英文汇报模型与设计方案。STEM 暑期课程总评为 A−（Excellent）。
-    methods: [微分方程, 资源平衡]
+    context: Oxford Prospects Programmes · STEM 暑期课程
+    text: 带领五人小组设计地下熔岩管栖息地与地表光伏供能方案。我用微分方程估算氧气消耗、能源供需和废物积累，并用英语汇报设计。课程总评 A−（Excellent）。
   - id: bench-dragon
-    title: 板凳龙运动仿真与碰撞检测
-    category: 数值仿真
+    title: “板凳龙”运动仿真与碰撞检测
     date: "2024.09"
-    partner: 全国大学生数学建模竞赛 · 广东省二等奖
-    summary: 用阿基米德螺线描述盘入路径，在 MATLAB 中求解各节段的运动轨迹。
-    details:
-      - 通过极坐标换算和数值求解，模拟从龙头到龙尾各节板凳的位置变化。
-      - 设计几何碰撞判据，求解首次碰撞时刻，据此判断路径是否可行。
-    methods: [MATLAB, 运动学, 几何碰撞检测]
+    context: 全国大学生数学建模竞赛 · 广东省二等奖
+    text: 在 MATLAB 中沿阿基米德螺线求解各节板凳的位置，设计基于间距约束的几何碰撞判据，以首次碰撞时刻确定队伍能够盘入多远。
+
+experience:
+  - title: 汇丰环球
+    role: 技术实习生 · 金融工程与交易风险团队
+    date: "2026.04–2026.09"
+    text: 在 Python 风控报表平台中，针对范围外数据引发的误报补充过滤规则和边界测试。将报表执行迁入共享框架，为不同任务隔离缓存，并记录运行状态和异常信息。
+  - title: 苏州伟创电气设备技术有限公司
+    role: 机器人研发助理实习生
+    date: "2025.07"
+    text: 梳理样机物料的领用、核验与签收流程，交叉核对物料台账、设备记录和研发进度表。

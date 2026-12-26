@@ -1,0 +1,21 @@
+---
+permalink: /projects/
+title: 研究项目
+layout: null
+sitemap: false
+---
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>研究项目 · 段宇昊</title>
+  <link rel="canonical" href="{{ '/' | absolute_url }}#projects">
+  <script>
+    const projects = {{ site.data.academic.projects | map: 'id' | jsonify }};
+    const target = location.hash.slice(1);
+    location.replace("{{ '/' | relative_url }}#" + (projects.includes(target) ? target : "projects"));
+  </script>
+  <noscript><meta http-equiv="refresh" content="0;url={{ '/' | relative_url }}#projects"></noscript>
+</head>
+<body><a href="{{ '/' | relative_url }}#projects">查看研究项目</a></body>
+</html>
