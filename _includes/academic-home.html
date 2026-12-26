@@ -1,0 +1,81 @@
+<section class="hero" id="about">
+  <div class="hero-copy">
+    <p class="eyebrow">{% if english %}South China Normal University{% else %}华南师范大学 · 计算机学院{% endif %}</p>
+    <h1>{% if english %}Yuhao Duan{% else %}段宇昊 <span lang="en">Yuhao Duan</span>{% endif %}</h1>
+    <p class="lead">{% if english %}Retrieval-augmented generation and language model evaluation{% else %}检索增强生成与大语言模型可靠性评测{% endif %}</p>
+    <p id="research-focus">{% if english %}I'm a computer science undergraduate at South China Normal University, where I work with <a href="{{ academic.group.advisor_url }}">Prof. Tianyong Hao</a> in the <a href="{{ academic.group.lab_url }}">Text Analysis and Mining Lab</a>. I study when retrieved evidence supports a model's answer, with a focus on audit question answering and technical standards.{% else %}我在<a href="{{ academic.group.lab_url }}">文本分析与挖掘实验室</a>师从<a href="{{ academic.group.advisor_url }}">郝天永教授</a>，预计 2027 年毕业。我研究检索到的证据能否支持模型给出的答案，主要场景是公共审计问答与专业标准检索。{% endif %}</p>
+    <div class="links" id="resume">
+      <a class="button" href="{{ '/assets/cv-en.pdf' | relative_url }}" lang="en">English CV</a>
+      <a class="button" href="{{ '/assets/cv.pdf' | relative_url }}" lang="zh-CN">中文简历</a>
+      <a href="https://github.com/{{ site.author.github }}">GitHub</a>
+      <a href="https://www.linkedin.com/in/{{ site.author.linkedin }}/">LinkedIn</a>
+      <a href="mailto:{{ site.author.email }}">{% if english %}Email{% else %}邮箱{% endif %}</a>
+    </div>
+  </div>
+  <figure class="portrait">
+    <img src="{{ '/images/profile.png' | relative_url }}" width="1280" height="1817" alt="{% if english %}Portrait of Yuhao Duan{% else %}段宇昊{% endif %}">
+    <figcaption>{% if english %}Computer Science · Class of 2027{% else %}计算机科学与技术 · 2027 届{% endif %}</figcaption>
+  </figure>
+</section>
+
+<section id="publications">
+  <h2 id="news">{% if english %}Publication{% else %}论文发表{% endif %}</h2>
+  <article class="featured" id="audit-legal-qa">
+    <div>
+      <p class="eyebrow">{{ paper.venue }} · {% if english %}First author{% else %}第一作者{% endif %}</p>
+      <h3 lang="en"><a href="{{ paper_path | relative_url }}">{{ paper.title }}</a></h3>
+      <p>{% if english %}We built an audit question-answering benchmark and examined whether citations apply to the cases they are used to answer. I manually reviewed 80 candidate questions and retained 55 for evaluation.{% else %}我们构建了公共审计问答评测集，检验模型引用的法条能否适用于具体案例。我逐条审核了 80 道候选题，保留其中 55 道用于评测。{% endif %}</p>
+      <div class="links">
+        <a class="button primary" href="{{ paper_path | relative_url }}">{% if english %}Read paper overview{% else %}查看论文详情{% endif %} <span aria-hidden="true">→</span></a>
+        <a href="{{ paper.code }}">{% if english %}Code and data{% else %}代码与数据{% endif %}</a>
+      </div>
+    </div>
+    <figure class="comparison">
+      <figcaption>{% if english %}Hallucination rate{% else %}同等正确率（74.5%）下的幻觉率{% endif %}</figcaption>
+      {% for result in paper.results offset:1 %}
+        <div class="bar-label"><span>{% if forloop.first %}CoT{% else %}BM25 RAG{% endif %}</span><strong>{{ result.hallucination }}%</strong></div>
+        <div class="bar-track" aria-hidden="true"><span style="width:{{ result.hallucination }}%"></span></div>
+      {% endfor %}
+      <p>{% if english %}Both methods achieved 74.5% answer accuracy on the 55-question benchmark.{% else %}Qwen3-32B · 55 道评测题{% endif %}</p>
+    </figure>
+  </article>
+</section>
+
+<section id="projects">
+  <h2 id="skills">{% if english %}Selected Projects{% else %}研究与项目{% endif %}</h2>
+  <div class="project-grid">
+    {% for project in academic.projects %}
+      {% assign item = project %}
+      {% if english %}{% assign item = site.data.academic_en.projects[project.id] %}{% endif %}
+      <article id="{{ project.id }}" class="project">
+        <p class="meta">{{ item.date }}{% if project.code %} <span>·</span> <a href="{{ project.code }}">{% if english %}Code{% else %}项目代码{% endif %} ↗</a>{% endif %}</p>
+        <h3>{{ item.title }}</h3>
+        <p class="context">{{ item.context }}</p>
+        <p>{{ item.text }}</p>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="experience">
+  <h2>{% if english %}Industry Experience{% else %}实习经历{% endif %}</h2>
+  {% assign experiences = academic.experience %}
+  {% if english %}{% assign experiences = site.data.academic_en.experience %}{% endif %}
+  <div class="timeline">
+    {% for job in experiences %}
+      <article>
+        <p class="meta">{{ job.date }}</p>
+        <div>
+          <h3>{{ job.title }}</h3>
+          <p class="context">{{ job.role }}</p>
+          <p>{{ job.text }}</p>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="honors">
+  <h2>{% if english %}Honors and Languages{% else %}荣誉与语言{% endif %}</h2>
+  <p>{% if english %}SCNU undergraduate scholarship (sports), Outstanding Class Monitor, and university swimming relay champion. IELTS 7.5 and CET-6 535.{% else %}华南师范大学本科生优秀学生奖学金（体育类单项）、校优秀班长、校游泳比赛接力冠军。雅思 7.5，大学英语六级 535 分。{% endif %}</p>
+</section>

@@ -1,48 +1,76 @@
+{% assign english = false %}
+{% if page.lang == 'en' %}{% assign english = true %}{% endif %}
+{% assign academic = site.data.academic %}
+{% assign paper = academic.publication %}
+{% if english %}
+  {% assign home = '/en/' %}
+  {% assign paper_path = '/en/publications/auditlegalqa/' %}
+  {% assign labels = 'About|Publication|Projects|Experience|Honors' | split: '|' %}
+  {% assign description = 'Yuhao Duan studies retrieval-augmented generation, language model evaluation, and evidence use in domain-specific question answering.' %}
+  {% assign site_name = 'Yuhao Duan' %}
+{% else %}
+  {% assign home = '/' %}
+  {% assign paper_path = '/publications/auditlegalqa/' %}
+  {% assign labels = '简介|论文|项目|经历|荣誉' | split: '|' %}
+  {% assign description = site.description %}
+  {% assign site_name = '段宇昊 · Yuhao Duan' %}
+{% endif %}
+{% if page.paper %}
+  {% assign zh = '/publications/auditlegalqa/' %}
+  {% assign en = '/en/publications/auditlegalqa/' %}
+  {% assign page_title = 'AuditLegalQA · ' | append: site_name %}
+{% else %}
+  {% assign zh = '/' %}
+  {% assign en = '/en/' %}
+  {% assign page_title = site_name %}
+{% endif %}
 <!doctype html>
-<html lang="zh-CN">
+<html lang="{{ page.lang }}" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>段宇昊 · Yuhao Duan</title>
-  <meta name="description" content="{{ site.description | escape }}">
-  <link rel="canonical" href="{{ '/' | absolute_url }}">
-  <meta property="og:title" content="段宇昊 · Yuhao Duan">
-  <meta property="og:description" content="{{ site.description | escape }}">
-  <meta property="og:url" content="{{ '/' | absolute_url }}">
+  <title>{{ page_title | escape }}</title>
+  <meta name="description" content="{{ description | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="alternate" hreflang="zh-CN" href="{{ zh | absolute_url }}">
+  <link rel="alternate" hreflang="en" href="{{ en | absolute_url }}">
+  <link rel="alternate" hreflang="x-default" href="{{ zh | absolute_url }}">
+  <meta property="og:title" content="{{ page_title | escape }}">
+  <meta property="og:description" content="{{ description | escape }}">
   <meta property="og:image" content="{{ '/images/profile.png' | absolute_url }}">
-  <link rel="icon" href="{{ '/images/favicon.ico' | relative_url }}">
+  <link rel="icon" href="{{ '/images/favicon.ico' | relative_url }}" sizes="any">
+  <script>
+    try { if (localStorage.getItem("yuhao-theme") === "light") document.documentElement.dataset.theme = "light"; } catch {}
+  </script>
   <link rel="stylesheet" href="{{ '/assets/css/academic.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <script defer src="{{ '/assets/js/academic.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 </head>
-<body id="top">
-  <a class="skip" href="#about">跳转到正文</a>
-  <header class="mast">
-    <div class="wrap">
-      <a class="home" href="#top" lang="en">Yuhao Duan</a>
-      <nav aria-label="站内导航">
-        {% for item in site.data.navigation.main %}
-          <a href="{{ item.url | remove_first: '/' }}">{{ item.title }}</a>
-        {% endfor %}
+<body>
+  <a class="skip" href="#main">{% if english %}Skip to content{% else %}跳转到正文{% endif %}</a>
+  <header class="site-header">
+    <div class="wrap mast">
+      <a class="brand" href="{{ home | relative_url }}"><span class="monogram" aria-hidden="true">YD</span>{% if english %}Yuhao Duan{% else %}段宇昊 <span class="brand-en" lang="en">· Yuhao Duan</span>{% endif %}</a>
+      <nav aria-label="{% if english %}Main navigation{% else %}主导航{% endif %}">
+        {% assign sections = 'about|publications|projects|experience|honors' | split: '|' %}
+        {% for id in sections %}<a href="{{ home | relative_url }}#{{ id }}">{{ labels[forloop.index0] }}</a>{% endfor %}
       </nav>
+      <div class="controls">
+        <div class="language" aria-label="{% if english %}Language{% else %}语言{% endif %}">
+          <a lang="zh-CN" hreflang="zh-CN" href="{{ zh | relative_url }}" {% if english %}data-language-switch{% else %}aria-current="page"{% endif %}>中文</a>
+          <a lang="en" hreflang="en" href="{{ en | relative_url }}" {% if english %}aria-current="page"{% else %}data-language-switch{% endif %}>EN</a>
+        </div>
+        <button class="theme" type="button" hidden aria-pressed="true" aria-label="{% if english %}Dark theme{% else %}深色主题{% endif %}" title="{% if english %}Toggle color theme{% else %}切换明暗主题{% endif %}">
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
     </div>
   </header>
-  <main class="wrap">
-    <aside class="profile" id="resume" aria-labelledby="name">
-      <img src="{{ '/images/profile.png' | relative_url }}" width="1280" height="1817" alt="段宇昊">
-      <div class="identity">
-        <h1 id="name">段宇昊 <span lang="en">Yuhao Duan</span></h1>
-        <p>华南师范大学计算机学院<br>计算机科学与技术 · 2027 届</p>
-        <p class="location"><i class="icon pin" aria-hidden="true"></i>中国，广州</p>
-      </div>
-      <ul class="contact">
-        <li><a href="mailto:{{ site.author.email }}"><i class="icon mail" aria-hidden="true"></i>{{ site.author.email }}</a></li>
-        <li><a href="https://github.com/{{ site.author.github }}"><i class="icon github" aria-hidden="true"></i>GitHub</a></li>
-        <li><a href="https://www.linkedin.com/in/{{ site.author.linkedin }}/"><i class="icon linkedin" aria-hidden="true"></i>LinkedIn</a></li>
-        <li class="downloads"><i class="icon pdf" aria-hidden="true"></i><a href="{{ '/assets/cv.pdf' | relative_url }}">中文简历</a><span>/</span><a href="{{ '/assets/cv-en.pdf' | relative_url }}" lang="en">English CV</a></li>
-      </ul>
-    </aside>
-    <div class="content">
-      {{ content }}
-    </div>
+  <main id="main" class="wrap" tabindex="-1">
+    {% if page.paper %}{% include academic-paper.html %}{% else %}{% include academic-home.html %}{% endif %}
   </main>
+  <footer class="wrap footer">
+    <span>段宇昊 <span lang="en">· Yuhao Duan</span></span>
+    <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
+  </footer>
 </body>
 </html>

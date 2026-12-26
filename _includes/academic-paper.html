@@ -1,0 +1,48 @@
+<article class="paper">
+  <header class="paper-head">
+    <a href="{{ home | relative_url }}#publications">← {% if english %}Back to publications{% else %}返回主页论文区{% endif %}</a>
+    <p class="eyebrow">{{ paper.venue }} · {% if english %}Conference paper{% else %}会议论文{% endif %}</p>
+    <h1 lang="en">{{ paper.title }}</h1>
+    <p lang="en" class="authors">{% for author in paper.authors %}{% unless forloop.first %}, {% endunless %}{% if forloop.first %}<strong>{{ author }}</strong>{% else %}{{ author }}{% endif %}{% endfor %}</p>
+    <p class="context">{{ paper.series }} · pp. {{ paper.pages }} · {% if english %}Online 15 October 2026{% else %}2026 年 10 月 15 日在线发表{% endif %}</p>
+    <div class="links">
+      <a class="button primary" href="{{ paper.code }}">{% if english %}Code and data{% else %}代码与数据{% endif %} ↗</a>
+      <a class="button" href="{{ paper.url }}">Springer ↗</a>
+      <a href="https://doi.org/{{ paper.doi }}">DOI ↗</a>
+      <a href="#citation">BibTeX ↓</a>
+    </div>
+  </header>
+  <section>
+    <h2>{% if english %}Abstract in brief{% else %}研究概述{% endif %}</h2>
+    <p>{% if english %}AuditLegalQA tests whether language models can answer questions about public-sector audits and cite provisions that apply to the facts of each case. We assembled 296 public audit and rectification cases and 2,447 article-level records. I manually screened 80 candidate questions and retained 55 from 40 cases, covering factual understanding, amount extraction, conclusion summarization, and cues for legal retrieval.{% else %}AuditLegalQA 评估大语言模型能否回答公共部门审计问题，并引用适用于案例事实的条文。我们整理了 296 个公开审计与整改案例、2,447 条条文级记录。我人工审核了 80 道候选题，保留 40 个案例中的 55 道题，覆盖事实理解、金额提取、结论归纳和法律检索线索提取。{% endif %}</p>
+  </section>
+  <section id="results">
+    <h2>{% if english %}Evaluation results{% else %}实验结果{% endif %}</h2>
+    <div class="table-wrap">
+      {% assign methods = 'Direct prompting|Chain-of-thought (CoT)|BM25 retrieval-augmented generation (RAG)' | split: '|' %}
+      <table>
+        <caption>{% if english %}Qwen3-32B on 55 manually reviewed questions{% else %}Qwen3-32B 在 55 道人工审核题目上的表现{% endif %}</caption>
+        <thead><tr><th scope="col">{% if english %}Method{% else %}方法{% endif %}</th><th scope="col">{% if english %}Answer accuracy{% else %}答案正确率{% endif %}</th><th scope="col">{% if english %}Hallucination rate{% else %}幻觉率{% endif %}</th></tr></thead>
+        <tbody>
+          {% for result in paper.results %}<tr><th scope="row">{% if english %}{{ methods[forloop.index0] }}{% else %}{{ result.method }}{% endif %}</th><td>{{ result.accuracy }}%</td><td>{{ result.hallucination }}%</td></tr>{% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p>{% if english %}Direct prompting did not request legal citations. In a separate conservative RAG experiment, all 32 answers that cited a provision referenced an existing source, while only 15 passed the legal-applicability checks. The benchmark is diagnostic and uses a single reviewer and model, so the results are scoped to this evaluation.{% else %}直接提示未要求引用法条。在另一组保守检索增强实验中，32 份带引文的回答均引用了真实来源，其中 15 份通过法律适用性核查。评测采用单一审核者和单一模型，实验结论适用于本次诊断性评测。{% endif %}</p>
+  </section>
+  <section id="citation">
+    <h2>{% if english %}Citation{% else %}引用{% endif %}</h2>
+    <p>{% if english %}The chapter appeared online in October 2026. The formal Springer citation uses the proceedings year, 2027.{% else %}论文于 2026 年 10 月上线，Springer 正式引文使用论文集出版年份 2027。{% endif %}</p>
+    <pre><code>@inproceedings{duan2027auditlegalqa,
+  author    = {Duan, Yuhao and Aikebaier, Aikedai and Xu, Weihao and Chen, Ruting and Xu, Yiming and Hao, Tianyong},
+  title     = &#123;&#123;{{ paper.title }}&#125;&#125;,
+  booktitle = {Behavioural and Social Computing},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {17177},
+  pages     = {266--280},
+  year      = {2027},
+  publisher = {Springer, Singapore},
+  doi       = &#123;{{ paper.doi }}&#125;
+}</code></pre>
+  </section>
+</article>

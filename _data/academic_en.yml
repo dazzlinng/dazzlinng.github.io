@@ -1,0 +1,30 @@
+projects:
+  pharmacopoeia:
+    title: Knowledge Extraction and Retrieval for the Chinese Pharmacopoeia
+    date: Since Oct 2025
+    context: Collaboration with the Guangdong Institute for Drug Control
+    text: I used rule-based parsing and Qwen to extract testing procedures, equipment and reagents, and linked drug monographs to the relevant general chapters. The combined knowledge base contains 5,262 records and supports hybrid keyword and vector search. I implemented unit validation and conversion in Python to catch errors such as treating a concentration as a sample quantity.
+  traffic:
+    title: Highway Traffic Counting
+    date: Jul 2026
+    context: AI course project · China Mobile Summer Training Program
+    text: I combined YOLO object detection with ByteTrack tracking and counted vehicles by class and direction as their tracks crossed a virtual line. Annotated video made it possible to inspect individual crossing events.
+  mars-habitat:
+    title: Life-Support Modeling for a Mars Habitat
+    date: Aug 2025
+    context: STEM summer program · Oxford Prospects Programmes
+    text: I led a five-person team in designing a lava-tube habitat powered by surface photovoltaics. I used differential equations to estimate oxygen consumption, energy demand and waste accumulation, and presented the design in English. Final grade A− (Excellent).
+  bench-dragon:
+    title: Motion Simulation and Collision Detection for a Bench Dragon
+    date: Sep 2024
+    context: Second Prize, Guangdong Division · National Undergraduate Mathematical Contest in Modeling
+    text: I simulated the motion of linked benches along an Archimedean spiral in MATLAB, then used a geometric collision criterion to estimate how far the formation could travel before the first collision.
+experience:
+  - title: HSBC
+    role: Technology Intern · Financial Engineering and Trading Risk
+    date: Apr–Sep 2026
+    text: I added input filters and regression tests to a Python risk reporting platform to address false positives from out-of-scope data. I also migrated report execution to a shared framework and added task-level cache isolation and execution logging.
+  - title: Veichi Electric
+    role: Robotics R&D Assistant Intern
+    date: Jul 2025
+    text: I mapped the issue, inspection and acceptance of prototype materials and cross-checked material ledgers, equipment records and development schedules.
